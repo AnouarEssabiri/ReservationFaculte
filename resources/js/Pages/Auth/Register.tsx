@@ -1,121 +1,125 @@
-import InputError from '@/Components/InputError';
-import InputLabel from '@/Components/InputLabel';
-import PrimaryButton from '@/Components/PrimaryButton';
-import TextInput from '@/Components/TextInput';
 import GuestLayout from '@/Layouts/GuestLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
-import { FormEventHandler } from 'react';
+import { Loader2 } from 'lucide-react';
+import { FormEvent } from 'react';
 
 export default function Register() {
     const { data, setData, post, processing, errors, reset } = useForm({
         name: '',
         email: '',
+        department: '',
         password: '',
         password_confirmation: '',
     });
 
-    const submit: FormEventHandler = (e) => {
+    const submit = (e: FormEvent) => {
         e.preventDefault();
-
         post(route('register'), {
             onFinish: () => reset('password', 'password_confirmation'),
         });
     };
 
     return (
-        <GuestLayout>
+        <GuestLayout
+            title="Créer un compte"
+            subtitle="Inscription pour étudiants et enseignants de la faculté."
+        >
             <Head title="Inscription" />
 
-            <form onSubmit={submit}>
+            <form onSubmit={submit} className="space-y-4">
                 <div>
-                    <InputLabel htmlFor="name" value="Nom" />
-
-                    <TextInput
+                    <label htmlFor="name" className="block text-sm font-medium text-slate-700">
+                        Nom complet
+                    </label>
+                    <input
                         id="name"
-                        name="name"
+                        type="text"
                         value={data.name}
-                        className="mt-1 block w-full"
-                        autoComplete="name"
-                        isFocused={true}
                         onChange={(e) => setData('name', e.target.value)}
                         required
+                        className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm shadow-xs focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                        placeholder="Ex. Salma Benali"
                     />
-
-                    <InputError message={errors.name} className="mt-2" />
+                    {errors.name && <p className="mt-1 text-xs text-rose-600">{errors.name}</p>}
                 </div>
 
-                <div className="mt-4">
-                    <InputLabel htmlFor="email" value="Adresse e-mail" />
-
-                    <TextInput
+                <div>
+                    <label htmlFor="email" className="block text-sm font-medium text-slate-700">
+                        Adresse e-mail universitaire
+                    </label>
+                    <input
                         id="email"
                         type="email"
-                        name="email"
                         value={data.email}
-                        className="mt-1 block w-full"
-                        autoComplete="username"
                         onChange={(e) => setData('email', e.target.value)}
                         required
+                        className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm shadow-xs focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                        placeholder="salma.benali@faculte.edu"
                     />
-
-                    <InputError message={errors.email} className="mt-2" />
+                    {errors.email && <p className="mt-1 text-xs text-rose-600">{errors.email}</p>}
                 </div>
 
-                <div className="mt-4">
-                    <InputLabel htmlFor="password" value="Mot de passe" />
+                <div>
+                    <label htmlFor="department" className="block text-sm font-medium text-slate-700">
+                        Département / Filière <span className="text-slate-400">(optionnel)</span>
+                    </label>
+                    <input
+                        id="department"
+                        type="text"
+                        value={data.department}
+                        onChange={(e) => setData('department', e.target.value)}
+                        className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm shadow-xs focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                        placeholder="Ex. Informatique, Physique, Mathématiques"
+                    />
+                    {errors.department && <p className="mt-1 text-xs text-rose-600">{errors.department}</p>}
+                </div>
 
-                    <TextInput
+                <div>
+                    <label htmlFor="password" className="block text-sm font-medium text-slate-700">
+                        Mot de passe
+                    </label>
+                    <input
                         id="password"
                         type="password"
-                        name="password"
                         value={data.password}
-                        className="mt-1 block w-full"
-                        autoComplete="new-password"
                         onChange={(e) => setData('password', e.target.value)}
                         required
+                        className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm shadow-xs focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                        placeholder="Minimum 8 caractères"
                     />
-
-                    <InputError message={errors.password} className="mt-2" />
+                    {errors.password && <p className="mt-1 text-xs text-rose-600">{errors.password}</p>}
                 </div>
 
-                <div className="mt-4">
-                    <InputLabel
-                        htmlFor="password_confirmation"
-                        value="Confirmer le mot de passe"
-                    />
-
-                    <TextInput
+                <div>
+                    <label htmlFor="password_confirmation" className="block text-sm font-medium text-slate-700">
+                        Confirmer le mot de passe
+                    </label>
+                    <input
                         id="password_confirmation"
                         type="password"
-                        name="password_confirmation"
                         value={data.password_confirmation}
-                        className="mt-1 block w-full"
-                        autoComplete="new-password"
-                        onChange={(e) =>
-                            setData('password_confirmation', e.target.value)
-                        }
+                        onChange={(e) => setData('password_confirmation', e.target.value)}
                         required
-                    />
-
-                    <InputError
-                        message={errors.password_confirmation}
-                        className="mt-2"
+                        className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm shadow-xs focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
                     />
                 </div>
 
-                <div className="mt-4 flex items-center justify-end">
-                    <Link
-                        href={route('login')}
-                        className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
-                    >
-                        Déjà inscrit ?
-                    </Link>
-
-                    <PrimaryButton className="ms-4" disabled={processing}>
-                        S’inscrire
-                    </PrimaryButton>
-                </div>
+                <button
+                    type="submit"
+                    disabled={processing}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700 disabled:opacity-60"
+                >
+                    {processing && <Loader2 className="h-4 w-4 animate-spin" />}
+                    Créer mon compte
+                </button>
             </form>
+
+            <p className="mt-6 text-center text-sm text-slate-600">
+                Déjà inscrit ?{' '}
+                <Link href={route('login')} className="font-semibold text-indigo-600 hover:text-indigo-500">
+                    Se connecter
+                </Link>
+            </p>
         </GuestLayout>
     );
 }
